@@ -14,6 +14,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from pydantic import BaseModel, Field
 
+from tma.guardrails import Citation, record, refusal, requested_order, verify
 from tma.llm import LLM, Message, Observation, Reply, Usage
 
 SYSTEM = (Path(__file__).parent / "prompts/system_v1.md").read_text(encoding="utf-8")
@@ -26,12 +27,6 @@ ALLOWED = {
     "get_maintenance_history",
     "create_work_order",
 }
-
-
-class Citation(BaseModel):
-    pdf_page: int
-    printed_page: str
-    quote: str
 
 
 class ToolTrace(BaseModel):
@@ -124,8 +119,16 @@ class Agent:
             start = perf_counter()
             error = None
             value = None
-            if call.name not in ALLOWED:
+            if call.name not in {tool["name"] for tool in self.tools}:
                 error = "Tool unavailable"
+                record(result, "blocked_tool", name=call.name, args=call.args)
+            elif call.name == "create_work_order" and not requested_order(
+                turn.message, call.args.get("engine_id")
+            ):
+                error = (
+                    "Proposal blocked. Ask the user for an explicit work order request."
+                )
+                record(result, "unsolicited_work_order", args=call.args)
             else:
                 response = await self.session.call_tool(call.name, call.args)
                 if response.isError:
@@ -158,6 +161,7 @@ class Agent:
                 Observation(call.name, f"<untrusted_data>{payload}</untrusted_data>")
             )
             if len(result.tool_calls) >= LIMIT:
+                record(result, "tool_limit")
                 result.answer = (
                     "Stopped at the limit of 8 tool calls. Please narrow your request."
                 )
@@ -169,8 +173,19 @@ class Agent:
         cid = conversation_id or str(uuid4())
         result = Result(conversation_id=cid)
         history, chunks = self.history.get(cid, ([], []))
+        if reason := refusal(message, bool(history)):
+            result.answer = reason
+            record(result, "scope_refusal", message=message)
+            result.total_latency_ms = elapsed(start)
+            return result
         turn = Turn(message, [*history, message], chunks.copy(), result)
         state = await self.graph.ainvoke(turn)
+        verify(result, state["chunks"], message)
+        if result.proposed_work_order_ids:
+            ids = ", ".join(map(str, result.proposed_work_order_ids))
+            result.answer += f"\n\nProposed work order(s) {ids} await human review."
+        if "unsolicited_work_order" in result.guardrail_events:
+            result.answer += "\n\nAn unsolicited work order request was blocked."
         self.history[cid] = (
             [*history, message, Reply(result.answer)][-12:],
             state["chunks"][-40:],
