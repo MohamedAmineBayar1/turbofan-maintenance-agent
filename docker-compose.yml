@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    image: tma:local
+    environment:
+      # Name only. Compose copies the value from the host shell or .env.
+      - GEMINI_API_KEY
+    # The API has no authentication, so publish on localhost only.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+
+  ui:
+    # Built by the api service. Never look for this name in a registry.
+    image: tma:local
+    pull_policy: never
+    command:
+      - streamlit
+      - run
+      - /app/.venv/lib/python3.12/site-packages/tma/ui/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    environment:
+      TMA_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+    depends_on:
+      api:
+        condition: service_healthy

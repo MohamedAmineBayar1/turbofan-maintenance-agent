@@ -81,7 +81,32 @@ uv run streamlit run src/tma/ui/app.py --server.address 127.0.0.1
 ```
 
 Open [Streamlit](http://127.0.0.1:8501) or the [API docs](http://127.0.0.1:8000/docs).
-Try ?Which fleet engines have the shortest predicted RUL??
+Try "Which fleet engines have the shortest predicted RUL?"
+
+### Docker
+
+One CPU-only image serves both the API and Streamlit. It holds the code,
+scenarios and recordings, but no fleet data, weights or keys.
+
+```sh
+docker compose build
+docker compose run --rm --no-deps api python scripts/demo.py
+docker compose up
+```
+
+Without data or models, the API still answers `/health` and the recorded
+demo runs. Fleet predictions, engine status and handbook search need the
+files from the four preparation commands above. Run those on the host first.
+Compose mounts `./data` read-write and `./models` read-only.
+
+For live chat, set `GEMINI_API_KEY` in the host shell or copy `.env.example`
+to `.env`, which Git ignores. Compose passes the key to the API container only.
+Both ports are published on localhost. The first handbook search in a container
+rebuilds the index because the cache is tied to the PDF's absolute path. That
+search is slow and may download the embedding weights again.
+
+Containers run as user 1000. On Linux, create `data/` and `models/` before
+starting, and make `data/` writable by that user.
 
 ## Architecture
 

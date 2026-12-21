@@ -1,9 +1,26 @@
-FROM ghcr.io/astral-sh/uv:0.8.3 AS uv
-FROM python:3.12-slim
-COPY --from=uv /uv /usr/local/bin/uv
+FROM python:3.12-slim AS build
+COPY --from=ghcr.io/astral-sh/uv:0.8.3 /uv /usr/local/bin/uv
+ENV UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
+# Install dependencies first so source edits reuse this layer.
 COPY pyproject.toml uv.lock ./
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-install-project
 COPY src ./src
-RUN uv sync --frozen --no-dev --no-editable
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-editable
+
+FROM python:3.12-slim
+RUN useradd --create-home --uid 1000 app \
+    && install -d -o 1000 -g 1000 /app /app/data /app/models /app/results
+WORKDIR /app
+COPY --from=build /app/.venv ./.venv
+# Scenarios and recordings for the offline demo and evaluation.
+COPY eval ./eval
+COPY scripts/demo.py ./scripts/demo.py
+ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
+USER 1000:1000
 EXPOSE 8000
-CMD ["/app/.venv/bin/uvicorn", "tma.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD ["python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+CMD ["uvicorn", "tma.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

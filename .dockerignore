@@ -3,4 +3,13 @@
 !uv.lock
 !src/
 !src/**
+!eval/
+eval/*
+!eval/scenarios/
+!eval/recordings/
+eval/recordings/*
+!eval/recordings/fixed/
+!scripts/
+scripts/*
+!scripts/demo.py
 **/__pycache__/
