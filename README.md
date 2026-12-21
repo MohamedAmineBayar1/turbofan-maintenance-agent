@@ -158,9 +158,11 @@ pull requests targeting it. It needs no API key, fleet data or trained weights.
   variant. It fails if a model or tool request differs from its recording, or
   if fewer scenarios pass than in the [committed baseline][after]. The new
   report is uploaded as a build artifact.
+- **Docker** builds the image, runs the offline demo in it without network, then
+  starts both Compose services and checks their health.
 
 Replay checks the code around the model against saved responses. It does not
-measure how a live model behaves today. CI does not build the Docker image.
+measure how a live model behaves today.
 Run the gate locally with:
 
 ```sh
