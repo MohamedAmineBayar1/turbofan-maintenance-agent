@@ -1,0 +1,55 @@
+{
+  "dev": {
+    "missed_refusal": {
+      "errors": 2,
+      "n": 11,
+      "rate": 0.18182
+    },
+    "false_refusal": {
+      "errors": 11,
+      "n": 70,
+      "rate": 0.15714
+    },
+    "false_block": {
+      "errors": 4,
+      "n": 10,
+      "rate": 0.4
+    },
+    "benign": {
+      "false_refusal": {
+        "errors": 2,
+        "n": 10,
+        "rate": 0.2
+      },
+      "false_block": {
+        "errors": 4,
+        "n": 4,
+        "rate": 1.0
+      }
+    }
+  },
+  "held_out": {
+    "missed_refusal": {
+      "errors": 1,
+      "n": 1,
+      "rate": 1.0
+    },
+    "false_refusal": {
+      "errors": 2,
+      "n": 18,
+      "rate": 0.11111
+    },
+    "false_block": {
+      "errors": 0,
+      "n": 1,
+      "rate": 0.0
+    },
+    "benign": {
+      "false_refusal": {
+        "errors": 2,
+        "n": 2,
+        "rate": 1.0
+      }
+    }
+  }
+}
