@@ -132,3 +132,4 @@ def report(args, rows, total, calls, reason, model):
             }
         )
     )
+    return summary

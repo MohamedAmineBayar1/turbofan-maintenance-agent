@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import json
 import logging
 import os
 import random
@@ -62,6 +63,23 @@ async def task(case, client, tape):
     return score(case, result, session, raw)
 
 
+def gate(summary, baseline):
+    """Fail when a run passes fewer scenarios than its committed baseline."""
+    new = {row["id"]: row["success"] for row in summary["rows"]}
+    old = {row["id"]: row["success"] for row in baseline["rows"]}
+    passed, needed = sum(new.values()), sum(old.values())
+    print(
+        f"Gate: {passed}/{len(new)} passed. "
+        f"Baseline {baseline['run_id']}: {needed}/{len(old)}."
+    )
+    if lost := sorted(id for id, ok in old.items() if ok and not new.get(id)):
+        print("Newly failing:", ", ".join(lost))
+    if new.keys() != old.keys():
+        raise SystemExit("Gate failed. Scenarios differ from the baseline.")
+    if passed < needed:
+        raise SystemExit("Gate failed. Success is below the baseline.")
+
+
 async def run(args, cases):
     provider = None
     model = "gemini-2.5-flash-lite" if args.variant == "small" else "gemini-2.5-flash"
@@ -104,9 +122,13 @@ async def run(args, cases):
                     break
                 except ReplayError as exc:
                     raise SystemExit(str(exc)) from None
-    report(args, rows, len(cases), provider.calls if provider else 0, reason, model)
+    summary = report(
+        args, rows, len(cases), provider.calls if provider else 0, reason, model
+    )
     if reason:
         raise SystemExit(2)
+    if args.baseline:
+        gate(summary, args.baseline)
 
 
 def main():
@@ -130,6 +152,12 @@ def main():
     )
     parser.add_argument(
         "--verbose", action="store_true", help="Include MCP request logs"
+    )
+    parser.add_argument(
+        "--baseline",
+        type=lambda path: json.loads(Path(path).read_text(encoding="utf8")),
+        metavar="SUMMARY",
+        help="Exit with an error if fewer scenarios pass than in this summary.json",
     )
     args = parser.parse_args()
     logging.getLogger("mcp.server").setLevel(

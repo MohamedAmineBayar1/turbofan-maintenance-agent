@@ -8,7 +8,7 @@ from mcp.shared.memory import create_connected_server_and_client_session
 from tma import db, manual
 from tma.agent import Result, ToolTrace
 from tma.eval import scenarios
-from tma.eval.__main__ import sandbox, task
+from tma.eval.__main__ import gate, sandbox, task
 from tma.eval.metrics import aggregate, score
 from tma.eval.tape import ReplayError, Tape
 from tma.llm import Call, FakeLLM, Reply, Usage
@@ -218,3 +218,21 @@ def test_reuse_requires_matching_request(tmp_path):
         assert len(model.requests) == target.data["reused_turns"] == 1
 
     asyncio.run(run())
+
+
+def test_gate(capsys):
+    def summary(**rows):
+        return {
+            "run_id": "run",
+            "rows": [{"id": k, "success": v} for k, v in rows.items()],
+        }
+
+    baseline = summary(a=True, b=False)
+    gate(summary(a=True, b=False), baseline)
+    gate(summary(a=False, b=True), baseline)
+    assert "Newly failing: a" in capsys.readouterr().out
+    with pytest.raises(SystemExit, match="below the baseline"):
+        gate(summary(a=False, b=False), baseline)
+    # A shorter or different run must not pass by dropping hard scenarios.
+    with pytest.raises(SystemExit, match="Scenarios differ"):
+        gate(summary(a=True), baseline)

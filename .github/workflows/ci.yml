@@ -1,16 +1,83 @@
 name: CI
-on: [workflow_dispatch]  # manual only for now; push trigger comes back in week 4
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.8.3"
+  UV_PYTHON: "3.12"
+
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: "0.8.3"
-          python-version: "3.12"
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          # Keep this small cache apart from the full one the other jobs share.
+          cache-suffix: lint
+      - run: uv sync --locked --only-dev
+      - run: uv run --no-sync ruff check .
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
       - run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run pytest -q
+      - run: uv run --no-sync pytest -q
+
+  eval:
+    name: eval regression gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BASELINE: results/eval/20261221T185631569128Z-fixed/summary.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked
+      # Exits with an error on any changed model or tool request, or if fewer
+      # scenarios pass than in the baseline. Uses recordings only, no API key.
+      - run: >-
+          uv run --no-sync python -m tma.eval run
+          --provider replay --split all --variant fixed --baseline "$BASELINE"
+      # Committed reports share this folder, so pick out the untracked files.
+      - name: Collect the new report
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/eval-report"
+          git ls-files --others --exclude-standard -z results/eval |
+            xargs -0 --no-run-if-empty cp -t "$RUNNER_TEMP/eval-report"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: eval-report
+          path: ${{ runner.temp }}/eval-report
+          if-no-files-found: warn
