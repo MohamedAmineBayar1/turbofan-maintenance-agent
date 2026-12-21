@@ -1,5 +1,6 @@
 import os
 
+import httpx
 from google import genai
 from google.genai import types
 
@@ -62,7 +63,7 @@ class Gemini:
                     )
         except genai.errors.APIError as exc:
             raise ProviderError(f"Gemini HTTP {exc.code}") from None
-        except Exception:
+        except (httpx.HTTPError, TimeoutError, ValueError, OSError):
             raise ProviderError("Gemini request failed") from None
         if not response.candidates or not response.candidates[0].content:
             raise ProviderError("Gemini returned no answer")

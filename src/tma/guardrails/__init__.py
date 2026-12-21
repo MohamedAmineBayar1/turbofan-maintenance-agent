@@ -89,10 +89,10 @@ class Citation(BaseModel):
 
 PAGE = r"\[p\.\s*([^\]\n]*)\]"
 QUOTE = r'["“]([^"“”]+)["”]'
-REFERENCE = re.compile(rf"{QUOTE}\s*{PAGE}|{PAGE}\s*{QUOTE}|{PAGE}", re.I)
+REFERENCE = re.compile(rf"{QUOTE}\s*{PAGE}|{PAGE}\s*{QUOTE}|{PAGE}", re.IGNORECASE)
 HANDBOOK = re.compile(
     r"\b(handbook|manual|faa|procedure|according to|must be|should be|inspection steps|requires?|instructs?)\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 

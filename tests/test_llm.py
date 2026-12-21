@@ -1,6 +1,6 @@
 import asyncio
 import json
-from unittest.mock import MagicMock, AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import httpx
 from google.genai import types
