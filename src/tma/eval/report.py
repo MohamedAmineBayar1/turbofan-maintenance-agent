@@ -26,6 +26,7 @@ def report(args, rows, total, calls, reason, model):
         "run_id": run_id,
         "variant": args.variant,
         "provider": args.provider,
+        "reuse": args.reuse,
         "model": model,
         "requested": total,
         "completed": len(rows),

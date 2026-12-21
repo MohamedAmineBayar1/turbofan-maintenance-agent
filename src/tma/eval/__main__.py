@@ -86,6 +86,9 @@ async def run(args, cases):
                         path if args.record or not provider else None,
                         provider,
                         resume=args.resume,
+                        reuse=directory.parent / args.reuse / path.name
+                        if args.reuse
+                        else None,
                     )
                     with sandbox(seed, args.variant == "no_guardrails"):
                         before = provider.waited if provider else 0
@@ -119,7 +122,20 @@ def main():
         action="store_true",
         help="Reuse successful turns from interrupted 503 recordings",
     )
+    parser.add_argument(
+        "--reuse",
+        choices=["flash"],
+        help="In a fresh Flash run, reuse identical baseline turns until the first change",
+    )
     args = parser.parse_args()
+    if args.reuse and (
+        args.resume
+        or not args.record
+        or args.variant in {"flash", "no_guardrails", "small"}
+    ):
+        parser.error(
+            "--reuse requires --record and a separate Flash variant without --resume"
+        )
     if args.resume and not args.record:
         parser.error("--resume requires --record")
     if not re.fullmatch(r"[\w-]+", args.variant):

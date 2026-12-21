@@ -59,13 +59,17 @@ class Limited:
 
 
 class Tape:
-    def __init__(self, path, provider=None, *, resume=False):
+    def __init__(self, path, provider=None, *, resume=False, reuse=None):
         self.path = path
         self.provider = provider
         self.index = 0
         self.tool_index = 0
         self.data = {"llm": [], "tools": []}
         self.prefix = []
+        self.reuse = reuse
+        if reuse:
+            self.prefix = Tape(reuse).data["llm"]
+            self.data["reused_turns"] = 0
         if resume and path.is_file():
             saved = json.loads(path.read_text(encoding="utf8"))
             if (
@@ -110,6 +114,12 @@ class Tape:
                 )
             self.index += 1
             return decode(turns[self.index - 1]["response"])
+        if (
+            self.reuse
+            and self.index < len(self.prefix)
+            and self.prefix[self.index]["request"] != request
+        ):
+            self.prefix = []
         if self.index < len(self.prefix):
             from google.genai.types import Content
 
@@ -119,6 +129,8 @@ class Tape:
                     f"Request differs at {self.path} turn {self.index + 1}"
                 )
             self.index += 1
+            if self.reuse:
+                self.data["reused_turns"] += 1
             turns.append(previous)
             reply = decode(previous["response"])
             if reply.native:

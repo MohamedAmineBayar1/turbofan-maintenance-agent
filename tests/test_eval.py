@@ -201,3 +201,20 @@ def test_resume_prefix(tmp_path):
 
     asyncio.run(run())
     assert provider.generate.await_count == 4
+
+
+def test_reuse_requires_matching_request(tmp_path):
+    async def run():
+        source = tmp_path / "source.json"
+        original = Tape(source, FakeLLM(Reply("one"), Reply("two")))
+        for message in ("same", "old"):
+            await original.generate("s", [message], [])
+        original.finish()
+        model = FakeLLM(Reply("new answer"))
+        target = Tape(tmp_path / "target.json", model, reuse=source)
+        assert (await target.generate("s", ["same"], [])).text == "one"
+        assert (await target.generate("s", ["changed"], [])).text == "new answer"
+        target.finish()
+        assert len(model.requests) == target.data["reused_turns"] == 1
+
+    asyncio.run(run())
