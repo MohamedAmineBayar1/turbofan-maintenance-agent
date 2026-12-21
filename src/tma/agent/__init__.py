@@ -59,7 +59,9 @@ class Turn:
 @asynccontextmanager
 async def server_session():
     params = StdioServerParameters(
-        command=sys.executable, args=["-m", "tma.tools.server"]
+        command=sys.executable,
+        args=["-m", "tma.tools.server"],
+        env={"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "2"},
     )
     async with stdio_client(params) as streams, ClientSession(*streams) as session:
         await session.initialize()

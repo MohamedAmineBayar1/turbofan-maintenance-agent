@@ -37,4 +37,9 @@ for function in (
 
 
 if __name__ == "__main__":
+    # Load native dependencies before AnyIO starts a blocking stdin reader.
+    # On Windows, loading BLAS during the first joblib unpickle can deadlock.
+    import fastembed  # noqa: F401
+    import sklearn.preprocessing  # noqa: F401
+
     server.run(transport="stdio")
