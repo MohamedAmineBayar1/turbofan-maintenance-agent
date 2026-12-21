@@ -1,5 +1,7 @@
 # Turbofan Maintenance Agent
 
+[![CI](https://github.com/MohamedAmineBayar1/turbofan-maintenance-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohamedAmineBayar1/turbofan-maintenance-agent/actions/workflows/ci.yml)
+
 Ask which simulated turbofans have the least predicted life left, inspect
 sensor flags, and check a handbook quotation before reviewing a proposed
 work order. The local app combines remaining useful life (RUL) models,
@@ -144,6 +146,26 @@ flowchart TD
 - [tests](tests/) contains offline tests. Run `uv run pytest -q` and
   `uv run ruff check .` from the root.
 - [Development log](docs/DEVLOG.md) preserves the earlier experiments and API notes.
+
+## Continuous integration
+
+The [CI workflow](.github/workflows/ci.yml) runs on pushes to `main` and on
+pull requests targeting it. It needs no API key, fleet data or trained weights.
+
+- **Lint** runs `ruff check`.
+- **Tests** runs `pytest`.
+- **Eval regression gate** replays all 100 recorded scenarios of the fixed
+  variant. It fails if a model or tool request differs from its recording, or
+  if fewer scenarios pass than in the [committed baseline][after]. The new
+  report is uploaded as a build artifact.
+
+Replay checks the code around the model against saved responses. It does not
+measure how a live model behaves today. CI does not build the Docker image.
+Run the gate locally with:
+
+```sh
+uv run python -m tma.eval run --provider replay --split all --variant fixed --baseline results/eval/20261221T185631569128Z-fixed/summary.json
+```
 
 ## Limitations and data licences
 
