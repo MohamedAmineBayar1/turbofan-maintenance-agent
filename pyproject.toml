@@ -16,6 +16,8 @@ dependencies = [
     "httpx",
     "mlflow>=3.19.0",
     "joblib>=1.6.0",
+    "fastembed>=0.10.0",
+    "pyyaml>=6.0.5",
 ]
 
 [dependency-groups]

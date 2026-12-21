@@ -1,0 +1,123 @@
+- question: "What are the two core working parts of a centrifugal compressor?"
+  pdf_page: 60
+  quote: "The two main functional elements are the impeller and the diffuser."
+
+- question: "How does the axial compressor rotor change airflow as it moves through successive stages?"
+  pdf_page: 61
+  quote: "rotor increases the compression of the air at each stage and accelerates it rearward through several stages."
+
+- question: "Why are straightening vanes fitted at the compressor outlet?"
+  pdf_page: 62
+  quote: "At the discharge end of the compressor, the stator vanes are constructed to straighten the airflow to eliminate turbulence."
+
+- question: "What component sprays atomized fuel inside a combustion liner?"
+  pdf_page: 63
+  quote: "A fuel nozzle that extends into each combustion liner atomizes the fuel for combustion."
+
+- question: "Where in the gas path is the engine diffuser located?"
+  pdf_page: 64
+  quote: "The diffuser is the divergent section of the engine after the compressor and before the combustion section."
+
+- question: "What must combustion chamber designers provide for fuel left over after a failed light-off?"
+  pdf_page: 65
+  quote: "Another very important requirement in the construction of combustion chambers is providing the means for draining unburned fuel."
+
+- question: "How do preswirl vanes improve combustion near a fuel nozzle?"
+  pdf_page: 66
+  quote: "Around each nozzle are preswirl vanes for imparting a swirling motion to the fuel spray, which results in better atomization of the fuel, better burning, and efficiency."
+
+- question: "What shape does the liner take in an annular combustor?"
+  pdf_page: 67
+  quote: "The liner consists of an undivided circular shroud extending all the way around the outside of the turbine shaft housing."
+
+- question: "How are turbine blades classified by impulse and reaction?"
+  pdf_page: 68
+  quote: "There are three types of turbine blades: the impulse turbine blade, reaction turbine blade, and the reaction-impulse turbine blade."
+
+- question: "What structure do shrouded blades form at the turbine wheel rim?"
+  pdf_page: 71
+  quote: "The shrouded turbine blades, in effect, form a band around the outer perimeter of the turbine wheel."
+
+- question: "Does turbine ignition depend on precise spark timing within the engine cycle?"
+  pdf_page: 202
+  quote: "The turbine engine ignition system does not need to be timed to spark during an exact point in the operational cycle."
+
+- question: "Why is the number of pulses charging the ignition storage capacitor consistent?"
+  pdf_page: 203
+  quote: "However, since both cams are geared to the same shaft, the storage capacitor always accumulates its store of energy from the same number of pulses before discharge."
+
+- question: "Which defects should an inspector look for on the ceramic terminal of an ignition lead?"
+  pdf_page: 205
+  quote: "ceramic terminal should be free of arcing, carbon tracking and cracks."
+
+- question: "Which signs of deterioration should be sought along the body of ignition leads?"
+  pdf_page: 206
+  quote: "Inspect leads for worn or burned areas, deep cuts, fraying, and general deterioration."
+
+- question: "Which types of starter are commonly fitted to gas turbine engines?"
+  pdf_page: 239
+  quote: "The basic types of starters that are in current use for gas turbine engines are direct current (DC) electric motor, starter/generators, and the air turbine type of starters."
+
+- question: "What can supply air to a pneumatic turbine starter on the ground?"
+  pdf_page: 243
+  quote: "Air turbine starters are supplied by ground cart, APU, or another operating onboard engine."
+
+- question: "What two functions does the starter bleed valve perform?"
+  pdf_page: 244
+  quote: "This valve regulates the pressure of the starter operating air and shuts off the air supply to the engine when selected off."
+
+- question: "How does the starter valve cam profile affect torque at initial actuation?"
+  pdf_page: 245
+  quote: "The slope of the cam track is designed to provide small initial travel and high initial torque when the starter is actuated."
+
+- question: "What remedy does the air turbine starter troubleshooting chart give for repeated coupling failures?"
+  pdf_page: 246
+  quote: "If couplings persist in breaking in unusually short periods of time, remove and replace starter."
+
+- question: "How can air from the compressor help cool turbine bearings?"
+  pdf_page: 267
+  quote: "Bearing cavities sometimes use compressor air to aid in cooling the turbine bearing."
+
+- question: "What removes entrained air from scavenged oil as it reenters the tank?"
+  pdf_page: 268
+  quote: "Some tanks also incorporate a deaerator tray for separating air from the oil returned to the top of the tank by the scavenger system."
+
+- question: "What protects the drive when oil pump gears seize?"
+  pdf_page: 269
+  quote: "Also shown is the shaft shear section that causes the shaft to shear if the pump gears should seize up and not turn."
+
+- question: "What materials are used inside turbine oil filter elements?"
+  pdf_page: 270
+  quote: "The filtering element interior is made of varying materials including paper and metal mesh."
+
+- question: "How is an oil mist generated for bearing lubrication with bleed air?"
+  pdf_page: 271
+  quote: "Some engines use an air-oil mist spray that is produced by tapping high-pressure bleed air from the compressor to the oil nozzle outlet."
+
+- question: "What pushes oil outward in the rotating deoiler?"
+  pdf_page: 274
+  quote: "Centrifugal force drives the oil towards the outer wall of the impeller."
+
+- question: "How do foreign objects reach and damage compressor blades?"
+  pdf_page: 413
+  quote: "Much of the damage to the blades arises from foreign matter being drawn into the turbine engine air intakes."
+
+- question: "Which edge of a guide vane deserves special attention during a crack inspection?"
+  pdf_page: 415
+  quote: "Inspect the downstream edge of the guide vanes very closely, because cracks are generally more prevalent in this area."
+
+- question: "Where might an inspector find fretting on an older combustion chamber liner?"
+  pdf_page: 418
+  quote: "After long periods of engine operation, the external surfaces of the combustion chamber liner location pads often show signs of fretting."
+
+- question: "Why do turbine wheels cool more slowly than their casing after shutdown?"
+  pdf_page: 427
+  quote: "However, the turbine wheels are relatively massive, compared with the case, and are not cooled so readily."
+
+- question: "How is the exhaust gas temperature indicator isolated before bench testing?"
+  pdf_page: 432
+  quote: "The EGT indicator is tested after being removed from the aircraft instrument panel and disconnected from the aircraft EGT circuit leads."
+
+- question: "Why can high circuit resistance hide excessive exhaust gas temperature?"
+  pdf_page: 433
+  quote: "This condition is dangerous, because the engine is operating with excess temperature, but the high resistance makes the indicator read low."
