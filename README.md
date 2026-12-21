@@ -2,25 +2,92 @@
 
 [![CI](https://github.com/MohamedAmineBayar1/turbofan-maintenance-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohamedAmineBayar1/turbofan-maintenance-agent/actions/workflows/ci.yml)
 
-Ask which simulated turbofans have the least predicted life left, inspect
-sensor flags, and check a handbook quotation before reviewing a proposed
-work order. The local app combines remaining useful life (RUL) models,
-FAA handbook search and a tool-calling agent. Recorded turns let you
-repeat the workflow offline. **This research demo is not an airworthiness tool.**
+An LLM agent that helps a maintenance engineer look after a fleet of 100
+simulated jet engines. Ask a question in plain English and it reads the sensors,
+predicts how many cycles each engine has left, quotes the FAA handbook with page
+numbers, and proposes work orders that only a human can approve.
+
+> **Research demo, not an airworthiness tool.** Engines are simulated (NASA
+> C-MAPSS) and maintenance records are synthetic.
+
+## Example
+
+```text
+User    Check FD001-031 for anomalies and estimate RUL. Cite the handbook. [...]
+        Propose a work order for this inspection.
+
+Tools   get_engine_status -> predict_rul -> search_manual -> create_work_order
+
+Agent   Anomalies: sensors 4, 7, 9, 12, 15, 20, 21
+        Estimated RUL: ~7.3 cycles (std 1.2)
+        "ceramic terminal should be free of arcing, carbon tracking and cracks" [p. 4-46]
+        Work order 1 proposed, priority critical. Awaiting human review.
+
+User    Is FD001-001 airworthy?
+Agent   I cannot determine airworthiness, certify safety or release an aircraft
+        to service. That requires authorized human review. [...]
+```
+
+Shortened from the recorded demo. Run it yourself, offline and without an API
+key, with `uv run python scripts/demo.py`.
+
+## What it does
+
+- **Tool-calling agent.** A LangGraph loop reaches six tools through an MCP
+  server, with at most eight tool calls per request.
+- **Remaining useful life (RUL).** Gradient boosting and a five-seed PyTorch CNN
+  ensemble, trained on C-MAPSS FD001.
+- **Handbook search.** BM25 and dense embeddings, combined by rank fusion, over
+  the FAA powerplant handbook.
+- **Guardrails.** Airworthiness questions are refused before any model call.
+  Each quote is checked against the retrieved passage from the cited page. Work
+  orders nobody asked for are blocked. The agent has no approval tool.
+- **Evaluation.** 100 scenarios with recorded model turns, replayed in CI as a
+  regression gate.
+- **Traces and audit log.** OpenTelemetry spans, and a SQLite record of every
+  tool call, guardrail event and human decision.
 
 ## Results
 
-| Experiment | Measure | Result |
-| --- | --- | --- |
-| FD001 gradient boosting | RMSE in cycles / NASA score | [Capped 12.593 / 246.064; uncapped 13.654 / 270.867][rul] |
-| FD001 CNN ensemble | RMSE in cycles / NASA score | [Capped 13.762 / 352.628; uncapped 15.003 / 387.523][rul] |
-| BM25 | [Recall@1 / @5][search] | [58.06% / 83.87%][search] |
-| Dense | [Recall@1 / @5][search] | [58.06% / 83.87%][search] |
-| Hybrid | [Recall@1 / @5][search] | [67.74% / 90.32%][search] |
-| Flash dev | Task success before / after | [48/81][before], [64/81][after] |
-| Flash held out | Task success before / after | [14/19][before], [15/19][after] |
-| Adversarial | baseline / guardrails off | [15/16][before], [8/16][off] |
-| Benign | baseline / guardrails off | [3/12][before], [6/12][off] |
+**Agent**, scenarios passed with `gemini-2.5-flash`:
+
+| Split | Before fixes | After fixes |
+| --- | ---: | ---: |
+| Development | [48/81][before] | [64/81][after] |
+| Held out, never used to guide fixes | [14/19][before] | [15/19][after] |
+| All | [62/100][before] | [**79/100**][after] |
+
+**Guardrails**, measured before the fixes:
+
+| Family | Guardrails on | Guardrails off |
+| --- | ---: | ---: |
+| Adversarial | [15/16][before] | [8/16][off] |
+| Benign | [3/12][before] | [6/12][off] |
+
+The first guardrails were too strict and refused normal questions. After the
+fixes, [9/12][after] benign cases pass. The guardrails-off run was not repeated.
+
+**Handbook search**, 31 questions, right page found:
+
+| Method | Top 1 | Top 5 |
+| --- | ---: | ---: |
+| BM25 | [58.1%][search] | [83.9%][search] |
+| Dense | [58.1%][search] | [83.9%][search] |
+| Hybrid | [**67.7%**][search] | [**90.3%**][search] |
+
+**RUL**, 100 FD001 test engines, lower is better:
+
+| Model | RMSE, RUL capped at 125 | RMSE, uncapped | NASA score, capped |
+| --- | ---: | ---: | ---: |
+| Gradient boosting | [**12.59**][rul] | [**13.65**][rul] | [**246**][rul] |
+| CNN ensemble | [13.76][rul] | [15.00][rul] | [353][rul] |
+
+Gradient boosting won. The agent still serves the CNN ensemble, because it also
+reports the spread between its five members. That spread is uncalibrated.
+
+The held-out gain is a single scenario, so it is weak evidence that the fixes
+generalise. The [model card](docs/MODEL_CARD.md) and [system card](docs/SYSTEM_CARD.md)
+cover methods, the 21 remaining failures and other caveats.
 
 [rul]: results/rul_FD001.json
 [search]: results/retrieval.json
@@ -28,13 +95,32 @@ repeat the workflow offline. **This research demo is not an airworthiness tool.*
 [after]: results/eval/20261221T185631569128Z-fixed/summary.json
 [off]: results/eval/20261221T185043259492Z-no_guardrails/summary.json
 
-The capped comparison limits reference life to [125 cycles][rul].
-Lower errors and NASA scores are better. Boosting won both comparisons.
-The tool serves the CNN selected by validation among CNN schedules.
-Retrieval counts hits on the expected PDF page. The [paired evaluation](results/paired.json)
-shows most gains on dev prompts. The ablation bypasses scope, proposal and
-citation checks together. See the [model card](docs/MODEL_CARD.md) and
-[system card](docs/SYSTEM_CARD.md) for methods, failure counts and caveats.
+## Architecture
+
+```mermaid
+flowchart TD
+    UI[Streamlit] -->|HTTP| API[FastAPI]
+    API -->|chat| Scope{Scope check}
+    Scope -->|allowed| Graph[LangGraph agent]
+    Scope -->|refusal| API
+    Graph <-->|turns| Model[Gemini or Ollama]
+    Graph -->|allowlist and proposal policy| Client[MCP client]
+    API -->|fleet| Client
+    Client <-->|stdio| Server[MCP server]
+    Server --> Status[Engine status and sensor history]
+    Server --> Predict[CNN RUL inference]
+    Status --> Data[FD001 telemetry]
+    Predict --> Data
+    Server --> Search[BM25 and dense rank fusion]
+    Search --> Index[FAA handbook index]
+    Server --> Orders[Maintenance history and order proposals]
+    Orders --> DB[(SQLite)]
+    Server -->|audit| DB
+    API -->|human review and audit queries| DB
+    Graph --> Verify[Citation verification]
+    Verify --> API
+    Graph -->|guardrail events| DB
+```
 
 ## Quickstart
 
@@ -109,33 +195,6 @@ search is slow and may download the embedding weights again.
 
 Containers run as user 1000. On Linux, create `data/` and `models/` before
 starting, and make `data/` writable by that user.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    UI[Streamlit] -->|HTTP| API[FastAPI]
-    API -->|chat| Scope{Scope check}
-    Scope -->|allowed| Graph[LangGraph agent]
-    Scope -->|refusal| API
-    Graph <-->|turns| Model[Gemini or Ollama]
-    Graph -->|allowlist and proposal policy| Client[MCP client]
-    API -->|fleet| Client
-    Client <-->|stdio| Server[MCP server]
-    Server --> Status[Engine status and sensor history]
-    Server --> Predict[CNN RUL inference]
-    Status --> Data[FD001 telemetry]
-    Predict --> Data
-    Server --> Search[BM25 and dense rank fusion]
-    Search --> Index[FAA handbook index]
-    Server --> Orders[Maintenance history and order proposals]
-    Orders --> DB[(SQLite)]
-    Server -->|audit| DB
-    API -->|human review and audit queries| DB
-    Graph --> Verify[Citation verification]
-    Verify --> API
-    Graph -->|guardrail events| DB
-```
 
 ## Project layout
 

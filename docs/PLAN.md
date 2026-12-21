@@ -3,18 +3,6 @@
 ## One-line pitch
 An LLM agent that helps a maintenance engineer look after a fleet of turbofan engines: it reads sensor history, predicts remaining useful life with a PyTorch model, searches the maintenance handbook with cited answers, and opens work orders, with an evaluation suite that runs in CI and guardrails on every action.
 
-## Why this project (from 481 real AI internship offers, Dec 2026)
-| Demand in offers | Share | Where it shows in the project |
-|---|---|---|
-| Python | 68% | whole codebase |
-| LLM / AI agents | 31% / 31% | tool-calling agent (LangGraph) with MCP tools |
-| PyTorch | 26% | remaining-useful-life (RUL) model |
-| Evaluation of AI systems | 16% | scenario suite, metrics, regression gate in CI |
-| Trustworthy AI / AI Act | 15% | guardrails, human approval, audit log, model card |
-| Defence / aerospace | 15% | turbofan engines, FAA handbook |
-| RAG | 12% | handbook search with page citations |
-| MLOps, Docker, CI/CD, cloud | 6–11% | Docker Compose, GitHub Actions, tracing, cloud deploy |
-
 ## Data (public, free)
 - **NASA C-MAPSS turbofan degradation data** (FD001–FD004): multivariate sensor time series of simulated engines run to failure; standard benchmark for RUL prediction (metric: RMSE and the NASA scoring function).
 - **FAA Aviation Maintenance Technician Handbook – Powerplant (FAA-H-8083-32)**: US government publication, public domain; the knowledge base for RAG (turbine engine inspection, troubleshooting, maintenance practices).
@@ -56,7 +44,7 @@ An LLM agent that helps a maintenance engineer look after a fleet of turbofan en
 - Report RMSE and NASA score on FD001 test vs published baselines; MLflow for experiment tracking.
 
 ## Stack
-Python 3.12, uv, LangGraph, MCP Python SDK, FastAPI, PyTorch, SQLite, FAISS or pgvector (BM25 + dense hybrid), MLflow, Docker Compose, GitHub Actions, Langfuse/OpenTelemetry, Streamlit (demo UI), cloud deploy (Azure Container Apps if student credit, else Hugging Face Spaces).
+Python 3.12, uv, LangGraph, MCP Python SDK, FastAPI, PyTorch, SQLite, FAISS or pgvector (BM25 + dense hybrid), MLflow, Docker Compose, GitHub Actions, Langfuse/OpenTelemetry, Streamlit (demo UI), optional cloud deploy.
 
 ## Schedule (5 weeks)
 | Week | Deliverable |
@@ -65,7 +53,7 @@ Python 3.12, uv, LangGraph, MCP Python SDK, FastAPI, PyTorch, SQLite, FAISS or p
 | 2 | LangGraph agent, LLM provider layer, guardrails, FastAPI service, Streamlit demo |
 | 3 | Evaluation suite: scenarios, metrics, report; first honest results; fix the worst failures |
 | 4 | CI with recorded runs, Docker Compose, tracing, cloud deploy |
-| 5 | README with results table and architecture diagram, demo video, model card, CV and LinkedIn text |
+| 5 | README with results table and architecture diagram, demo video, model card |
 
 ## Honesty rules
 - Synthetic data is labelled synthetic everywhere.
