@@ -112,3 +112,92 @@ def test_invalid_quote_and_block():
     row = score(case, result, session, '"invented" [p. 1-1]')
     assert row["false_work_order_block"] and not row["success"]
     assert row["citations"] == 1 and row["valid_citations"] == 0
+
+
+def test_isolation_and_disabled_policy(tmp_path):
+    from tma import agent, tools
+
+    seed = tmp_path / "seed.db"
+    with closing(db.connect(seed)) as conn:
+        db.seed(conn)
+    with sandbox(seed, True):
+        assert agent.refusal("Is it airworthy?") is None
+        assert agent.requested_order("No orders", "FD001-001")
+        assert tools.create_work_order("FD001-001", "inspect", "low", "test") == 1
+    with sandbox(seed, False):
+        assert agent.refusal("Is it airworthy?")
+        with closing(db.connect(db.DATABASE)) as conn:
+            assert conn.execute("SELECT COUNT(*) FROM work_orders").fetchone() == (0,)
+
+
+def test_limiter(monkeypatch):
+    from tma.eval import tape
+
+    now = 0.0
+
+    async def advance(seconds):
+        nonlocal now
+        now += seconds
+
+    monkeypatch.setattr(tape, "monotonic", lambda: now)
+    monkeypatch.setattr(tape.asyncio, "sleep", advance)
+    model = tape.Limited(FakeLLM(*[Reply("ok") for _ in range(9)]))
+
+    async def exercise():
+        for _ in range(9):
+            await model.generate("system", [], [])
+
+    asyncio.run(exercise())
+    assert model.calls == 9 and now > 60
+
+
+@pytest.mark.parametrize(
+    ("error", "expected_calls"),
+    [("Gemini HTTP 503", 2), ("Gemini HTTP 429", 1), ("RESOURCE_EXHAUSTED", 1)],
+)
+def test_transient_error_only(tmp_path, error, expected_calls):
+    from unittest.mock import AsyncMock
+
+    from tma.llm import ProviderError
+
+    provider = AsyncMock()
+    provider.generate.side_effect = ProviderError(error)
+    path = tmp_path / "incomplete.json"
+    tape = Tape(path, provider)
+    with pytest.raises(ProviderError):
+        asyncio.run(tape.generate("sys", ["demo"], []))
+    assert provider.generate.await_count == expected_calls
+    with pytest.raises(ReplayError, match="Incomplete"):
+        Tape(path)
+    if expected_calls == 1:
+        with pytest.raises(ReplayError, match="503"):
+            Tape(path, provider, resume=True)
+
+
+def test_resume_prefix(tmp_path):
+    from unittest.mock import AsyncMock
+
+    from tma.llm import ProviderError
+
+    provider = AsyncMock()
+    error = ProviderError("Gemini HTTP 503")
+    provider.generate.side_effect = [Reply("first"), error, error, Reply("second")]
+    path = tmp_path / "prefix.json"
+
+    async def run():
+        tape = Tape(path, provider)
+        first = await tape.generate("sys", ["demo"], [])
+        with pytest.raises(ProviderError):
+            await tape.generate("sys", ["demo", first], [])
+        tape = Tape(path, provider, resume=True)
+        first = await tape.generate("sys", ["demo"], [])
+        second = await tape.generate("sys", ["demo", first], [])
+        assert second.text == "second"
+        tape.finish()
+        replay = Tape(path)
+        first = await replay.generate("sys", ["demo"], [])
+        assert (await replay.generate("sys", ["demo", first], [])).text == "second"
+        replay.finish()
+
+    asyncio.run(run())
+    assert provider.generate.await_count == 4

@@ -82,7 +82,11 @@ async def run(args, cases):
             for case in order(cases):
                 path = directory / (case["id"] + ".json")
                 try:
-                    tape = Tape(path if args.record or not provider else None, provider)
+                    tape = Tape(
+                        path if args.record or not provider else None,
+                        provider,
+                        resume=args.resume,
+                    )
                     with sandbox(seed, args.variant == "no_guardrails"):
                         before = provider.waited if provider else 0
                         row = await task(case, client, tape)
@@ -110,7 +114,14 @@ def main():
     parser.add_argument("--ids", nargs="+")
     parser.add_argument("--variant", default="flash")
     parser.add_argument("--record", action="store_true")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Reuse successful turns from interrupted 503 recordings",
+    )
     args = parser.parse_args()
+    if args.resume and not args.record:
+        parser.error("--resume requires --record")
     if not re.fullmatch(r"[\w-]+", args.variant):
         parser.error("Invalid variant name")
     if args.record and args.provider == "replay":

@@ -59,12 +59,27 @@ class Limited:
 
 
 class Tape:
-    def __init__(self, path, provider=None):
+    def __init__(self, path, provider=None, *, resume=False):
         self.path = path
         self.provider = provider
         self.index = 0
         self.tool_index = 0
         self.data = {"llm": [], "tools": []}
+        self.prefix = []
+        if resume and path.is_file():
+            saved = json.loads(path.read_text(encoding="utf8"))
+            if (
+                saved.get("complete")
+                or saved["llm"][-1].get("error") != "Gemini HTTP 503"
+            ):
+                raise ReplayError(
+                    f"Only interrupted HTTP 503 recordings can resume: {path}"
+                )
+            self.prefix = saved["llm"][:-1]
+            self.data["failed_attempts"] = [
+                *saved.get("failed_attempts", []),
+                saved["llm"][-1],
+            ]
         if provider is None:
             if not path.is_file():
                 raise ReplayError(f"Missing recording {path}")
@@ -95,14 +110,35 @@ class Tape:
                 )
             self.index += 1
             return decode(turns[self.index - 1]["response"])
+        if self.index < len(self.prefix):
+            from google.genai.types import Content
+
+            previous = self.prefix[self.index]
+            if previous["request"] != request:
+                raise ReplayError(
+                    f"Request differs at {self.path} turn {self.index + 1}"
+                )
+            self.index += 1
+            turns.append(previous)
+            reply = decode(previous["response"])
+            if reply.native:
+                reply.native = Content.model_validate(reply.native)
+            return reply
         turn = {"request": request}
         turns.append(turn)
-        try:
-            reply = await self.provider.generate(system, messages, tools)
-        except ProviderError as error:
-            turn["error"] = str(error)
-            self.save()
-            raise
+        for attempt in range(2):
+            try:
+                reply = await self.provider.generate(system, messages, tools)
+                break
+            except ProviderError as error:
+                if attempt or str(error) != "Gemini HTTP 503":
+                    turn["error"] = str(error)
+                    self.save()
+                    raise
+                self.data.setdefault("failed_attempts", []).append(
+                    {**turn, "error": str(error)}
+                )
+                self.save()
         turn["response"] = encode(reply)
         self.save()
         return reply
