@@ -1,5 +1,6 @@
 """Regenerate the benchmark from the seeded demo and selected FD001 artifacts."""
 
+import json
 import random
 from collections import defaultdict
 from contextlib import closing
@@ -94,6 +95,15 @@ def build():
         f"FD001-{u:03}"
         for u in cmapss.load_rul("FD001").sort_values(kind="stable").index
     ]
+    overlap = {
+        "predicted_lowest_rul": fleet[:10],
+        "true_lowest_rul": truth[:10],
+        "intersection_size_by_k": {
+            k: len(set(fleet[:k]) & set(truth[:k])) for k in range(1, 11)
+        },
+    }
+    Path("results").mkdir(exist_ok=True)
+    Path("results/triage_FD001.json").write_text(json.dumps(overlap, indent=2) + "\n")
     for k in range(1, 11):
         prompt = (
             "Which {k} fleet engines have the shortest predicted RUL?"
