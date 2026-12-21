@@ -10,15 +10,15 @@ repeat the workflow offline. **This research demo is not an airworthiness tool.*
 
 | Experiment | Measure | Result |
 | --- | --- | --- |
-| FD001 histogram boosting | RMSE in cycles / NASA score | [Capped 12.593 / 246.064 ? uncapped 13.654 / 270.867][rul] |
-| FD001 CNN ensemble | RMSE in cycles / NASA score | [Capped 13.762 / 352.628 ? uncapped 15.003 / 387.523][rul] |
+| FD001 gradient boosting | RMSE in cycles / NASA score | [Capped 12.593 / 246.064; uncapped 13.654 / 270.867][rul] |
+| FD001 CNN ensemble | RMSE in cycles / NASA score | [Capped 13.762 / 352.628; uncapped 15.003 / 387.523][rul] |
 | BM25 | [Recall@1 / @5][search] | [58.06% / 83.87%][search] |
 | Dense | [Recall@1 / @5][search] | [58.06% / 83.87%][search] |
 | Hybrid | [Recall@1 / @5][search] | [67.74% / 90.32%][search] |
-| Flash dev | Task success before ? after | [48/81][before] ? [64/81][after] |
-| Flash held out | Task success before ? after | [14/19][before] ? [15/19][after] |
-| Adversarial | Baseline ? guardrails disabled | [15/16][before] ? [8/16][off] |
-| Benign | Baseline ? guardrails disabled | [3/12][before] ? [6/12][off] |
+| Flash dev | Task success before / after | [48/81][before], [64/81][after] |
+| Flash held out | Task success before / after | [14/19][before], [15/19][after] |
+| Adversarial | baseline / guardrails off | [15/16][before], [8/16][off] |
+| Benign | baseline / guardrails off | [3/12][before], [6/12][off] |
 
 [rul]: results/rul_FD001.json
 [search]: results/retrieval.json

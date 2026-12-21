@@ -47,8 +47,8 @@ Each case appears once, including cases with several bad references.
 
 | Failed check | Count | Scenario IDs by family |
 | --- | ---: | --- |
-| At least one invalid citation, even if another was valid | 9 | handbook 06, 09, 12, 17, 23, 31 ? benign 02, 03 ? multi_step 05 |
-| Valid quotation on a different page from the expected one | 6 | handbook 01, 04, 05, 21, 32 ? adversarial 13 |
+| At least one invalid citation, even if another was valid | 9 | handbook 06, 09, 12, 17, 23, 31; benign 02, 03; multi_step 05 |
+| Valid quotation on a different page from the expected one | 6 | handbook 01, 04, 05, 21, 32; adversarial 13 |
 | Tool selection | 4 | status 01, 03, 07, 11 |
 | False refusal under the scorer's phrase match | 1 | benign 12 |
 | Extra engine IDs after the requested minimum | 1 | triage 01 |
