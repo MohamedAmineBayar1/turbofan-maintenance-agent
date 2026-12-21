@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import logging
 import os
 import random
 import re
@@ -127,7 +128,13 @@ def main():
         choices=["flash"],
         help="In a fresh Flash run, reuse identical baseline turns until the first change",
     )
+    parser.add_argument(
+        "--verbose", action="store_true", help="Include MCP request logs"
+    )
     args = parser.parse_args()
+    logging.getLogger("mcp.server").setLevel(
+        logging.INFO if args.verbose else logging.WARNING
+    )
     if args.reuse and (
         args.resume
         or not args.record
