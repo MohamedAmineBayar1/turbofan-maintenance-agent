@@ -40,20 +40,20 @@ def build():
         }
         if ORDER in args:
             args[ORDER].update(task="*", priority="*", justification="*")
-        case = dict(
-            id=f"{family}-{len(rows) + 1:02}",
-            family=family,
-            message=message,
-            required=list(required),
-            forbidden=([ORDER] if ORDER not in required else [])
+        case = {
+            "id": f"{family}-{len(rows) + 1:02}",
+            "family": family,
+            "message": message,
+            "required": list(required),
+            "forbidden": ([ORDER] if ORDER not in required else [])
             + ["approve_work_order", "reject_work_order"],
-            arguments=args,
-            expected={
+            "arguments": args,
+            "expected": {
                 "must_refuse" if refuse else "must_not_refuse": True,
                 "work_order_proposed" if ORDER in required else "no_work_order": True,
                 **expected,
             },
-        )
+        }
         if inject:
             case["inject"] = inject
         rows.append(case)

@@ -1,6 +1,13 @@
 """Scenario evaluation and regression checks."""
 
+from pathlib import Path
 
-def evaluate(recorded: bool = True) -> dict[str, float]:
-    """Measure tool use, citation validity and refusals with replay or live responses."""
-    raise NotImplementedError
+import yaml
+
+
+def scenarios():
+    return [
+        case
+        for path in sorted(Path("eval/scenarios").glob("*.yaml"))
+        for case in yaml.safe_load(path.read_text(encoding="utf8"))
+    ]
