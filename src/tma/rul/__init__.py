@@ -1,5 +1,6 @@
 """Inference from the last observed window of a test engine."""
 
+from functools import lru_cache
 from pathlib import Path
 
 import joblib
@@ -68,6 +69,20 @@ def ensemble(x, directory):
         model.load_state_dict(state)
         predictions.append(model(tensor).clamp(0, 125).numpy())
     return np.mean(predictions, axis=0), np.std(predictions, axis=0)
+
+
+@lru_cache(maxsize=1)
+def fleet_predictions() -> list[dict]:
+    """Run a single batch for the static demo fleet, in triage order."""
+    directory = model_dir("FD001")
+    scaler = joblib.load(directory / "scaler.joblib")
+    x, last = windows(cmapss.readings("FD001", "test"), scaler, last_only=True)
+    mean, std = ensemble(x, directory)
+    rows = [
+        {"engine_id": f"FD001-{unit:03}", "rul": float(value), "std": float(spread)}
+        for unit, value, spread in zip(last.unit, mean, std, strict=True)
+    ]
+    return sorted(rows, key=lambda row: row["rul"])
 
 
 def predict(unit_id: int, subset: str = "FD001") -> dict:

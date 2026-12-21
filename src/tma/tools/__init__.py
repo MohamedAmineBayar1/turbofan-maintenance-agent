@@ -40,7 +40,8 @@ def audited(function):
             bound = public.bind(*args, **kwargs)
             if "engine_id" in bound.arguments:
                 engine = bound.arguments["engine_id"]
-                if (
+                fleet = function.__name__ == "predict_rul" and engine == "fleet"
+                if not fleet and (
                     not isinstance(engine, str)
                     or not connection.execute(
                         "SELECT 1 FROM engines WHERE id = ?", (engine,)
@@ -99,7 +100,9 @@ def get_sensor_history(
 
 @audited
 def predict_rul(connection, engine_id: str) -> dict[str, Any]:
-    """Estimate remaining cycles and the spread across CNN seeds."""
+    """Estimate RUL and std in cycles for one engine or use engine_id='fleet' for all, lowest RUL first."""
+    if engine_id == "fleet":
+        return {"engines": rul.fleet_predictions()}
     return rul.predict(int(engine_id.split("-")[1]))
 
 
