@@ -14,7 +14,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from pydantic import BaseModel, Field
 
-from tma.guardrails import Citation, record, refusal, requested_order, verify
+from tma.guardrails import REFERENCE, Citation, record, refusal, requested_order, verify
 from tma.llm import LLM, Message, Observation, Reply, Usage
 
 SYSTEM = (Path(__file__).parent / "prompts/system_v1.md").read_text(encoding="utf-8")
@@ -110,6 +110,30 @@ class Agent:
     async def _model(self, turn: Turn):
         reply = await self.llm.generate(SYSTEM, turn.messages, self.tools)
         turn.result.token_usage.append(reply.usage)
+        # One text-only revision for bare handbook references. Never dispatch
+        # calls from the revision or retry after a successful write.
+        if (
+            not reply.calls
+            and not turn.result.proposed_work_order_ids
+            and any(c.name == "search_manual" and c.ok for c in turn.result.tool_calls)
+            and any(m[5] is not None for m in REFERENCE.finditer(reply.text))
+        ):
+            revision = await self.llm.generate(
+                SYSTEM,
+                [
+                    *turn.messages,
+                    reply,
+                    (
+                        "Revise the answer using only the passages already returned. No tool calls. "
+                        "Remove every bare page marker. Cite each supported fact once as "
+                        '"short exact quote" [p. printed-label]. Do not combine excerpts.'
+                    ),
+                ],
+                self.tools,
+            )
+            turn.result.token_usage.append(revision.usage)
+            if revision.text.strip() and not revision.calls:
+                reply = revision
         if not reply.calls:
             turn.result.answer = reply.text or "The model returned no answer."
         return {"messages": [*turn.messages, reply]}

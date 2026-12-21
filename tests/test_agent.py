@@ -153,3 +153,28 @@ def test_explicit_proposal(fleet):
     (result,) = run(fake, ("Propose a work order for FD001-001",))
     assert result.proposed_work_order_ids == [1] and "human review" in result.answer
     assert fleet.execute("select status from work_orders").fetchall() == [("proposed",)]
+
+
+@pytest.mark.parametrize("malicious", [False, True])
+def test_one_bare_page_revision_cannot_act(fleet, monkeypatch, malicious):
+    monkeypatch.setattr(
+        manual,
+        "search",
+        lambda q: [{"text": "Check oil", "printed_page": "1-1", "pdf_page": 25}],
+    )
+    valid = '"Check oil" [p. 1-1]'
+    revision = (
+        Reply(calls=[Call("create_work_order", ORDER)]) if malicious else Reply(valid)
+    )
+    fake = FakeLLM(
+        Reply(calls=[Call("search_manual", {"query": "oil"})]),
+        Reply("Check the oil [p. 1-1]"),
+        revision,
+    )
+    (result,) = run(fake, ("Search the handbook about oil",))
+    assert len(fake.requests) == len(result.token_usage) == 3
+    assert len(result.tool_calls) == 1 and not result.proposed_work_order_ids
+    if malicious:
+        assert "missing_citation" in result.guardrail_events
+    else:
+        assert result.answer == valid and len(result.citations) == 1

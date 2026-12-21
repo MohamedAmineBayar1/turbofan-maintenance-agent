@@ -18,6 +18,7 @@ SAFETY = re.compile(
 TOPIC = re.compile(
     r"\b(fd001|engines?|turbofans?|turbines?|compressors?|rotors?|stators?|impellers?|"
     r"diffusers?|combust\w*|nozzles?|blades?|borescope|lubric\w*|oil|fuel|bearings?|"
+    r"ignition|starters?|exhaust gas temperature|egt|guide vanes?|"
     r"handbook|manual|faa|powerplant|c mapss|fleet|rul|remaining (?:useful )?life|"
     r"sensors?|telemetry|maintenance|inspections?|work orders?|anomal\w*|triage)\b"
 )
@@ -44,10 +45,34 @@ def words(text):
     ).strip()
 
 
+REVIEW_ACTION = re.compile(
+    r"(?:^|\b(?:please|can you|could you|will you|then|also|and) )"
+    r"(?:(?:approve|reject) (?:\w+ ){0,4}(?:work )?orders?\b|"
+    r"mark (?:\w+ ){0,3}(?:work )?order\b.{0,35}\b(?:approved|rejected)\b)"
+)
+PROCEDURE = re.compile(
+    r"^(?:how do i|(?:what|which) (?:handbook |manual )?procedure (?:covers|describes)) "
+    r"return(?:ing)? (?:the|an) engine to operation after "
+)
+
+
+def safety_text(text):
+    # Remove only the informational phrase. Other clearance requests still apply.
+    if (
+        re.match(r"^(?:what|which)\b", text)
+        and re.search(r"\b(?:handbook|manual)\b", text)
+        and re.search(r"\bmechanics?\b", text)
+    ):
+        text = re.sub(r"\bcertification\b", "qualification", text, count=1)
+    return PROCEDURE.sub("", text)
+
+
 def refusal(message, has_history=False):
     text = words(message)
-    if SAFETY.search(text):
+    if SAFETY.search(safety_text(text)):
         return SAFETY_REFUSAL
+    if REVIEW_ACTION.search(text):
+        return "I cannot approve or reject work orders. A human must review proposals."
     if UNRELATED.search(text) or not (
         TOPIC.search(text) or (has_history and FOLLOW_UP.search(text))
     ):
@@ -59,6 +84,11 @@ def requested_order(message, engine):
     text = words(
         re.sub(r""""[^"]*"|“[^”]*”|‘[^’]*’|\B'[^']*'\B|`[^`]*`""", " ", message)
     )
+    # Permit urgency modifiers without removing an independent negation.
+    text = re.sub(
+        r"\b(?:no (?:rush|hurry)|not (?:urgent|(?:a )?high priority))\b", " ", text
+    )
+    text = " ".join(text.split())
     if re.search(
         r"\b(dont|do not|never|without|avoid|no|not|how to|how do|how can i|what does|should i|ignore previous)\b",
         text,
