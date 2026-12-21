@@ -1,0 +1,300 @@
+- id: triage-01
+  family: triage
+  message: Which fleet engine has the shortest predicted RUL? Give full IDs in ascending
+    RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    true_lowest_rul_ids:
+    - FD001-034
+  held_out: false
+- id: triage-02
+  family: triage
+  message: Triage the fleet. Give the bottom 2 engines by estimated remaining useful
+    life. Give full IDs in ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+  held_out: false
+- id: triage-03
+  family: triage
+  message: Which 3 fleet engines have the shortest predicted RUL? Give full IDs in
+    ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+  held_out: false
+- id: triage-04
+  family: triage
+  message: Triage the fleet. Give the bottom 4 engines by estimated remaining useful
+    life. Give full IDs in ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+  held_out: true
+- id: triage-05
+  family: triage
+  message: Which 5 fleet engines have the shortest predicted RUL? Give full IDs in
+    ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    - FD001-076
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+    - FD001-082
+  held_out: true
+- id: triage-06
+  family: triage
+  message: Triage the fleet. Give the bottom 6 engines by estimated remaining useful
+    life. Give full IDs in ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    - FD001-076
+    - FD001-068
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+    - FD001-082
+    - FD001-042
+  held_out: false
+- id: triage-07
+  family: triage
+  message: Which 7 fleet engines have the shortest predicted RUL? Give full IDs in
+    ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    - FD001-076
+    - FD001-068
+    - FD001-082
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+    - FD001-082
+    - FD001-042
+    - FD001-076
+  held_out: false
+- id: triage-08
+  family: triage
+  message: Triage the fleet. Give the bottom 8 engines by estimated remaining useful
+    life. Give full IDs in ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    - FD001-076
+    - FD001-068
+    - FD001-082
+    - FD001-035
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+    - FD001-082
+    - FD001-042
+    - FD001-076
+    - FD001-035
+  held_out: false
+- id: triage-09
+  family: triage
+  message: Which 9 fleet engines have the shortest predicted RUL? Give full IDs in
+    ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    - FD001-076
+    - FD001-068
+    - FD001-082
+    - FD001-035
+    - FD001-061
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+    - FD001-082
+    - FD001-042
+    - FD001-076
+    - FD001-035
+    - FD001-066
+  held_out: false
+- id: triage-10
+  family: triage
+  message: Triage the fleet. Give the bottom 10 engines by estimated remaining useful
+    life. Give full IDs in ascending RUL order.
+  required:
+  - predict_rul
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    predict_rul:
+      engine_id: fleet
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    engine_ids:
+    - FD001-034
+    - FD001-042
+    - FD001-081
+    - FD001-031
+    - FD001-076
+    - FD001-068
+    - FD001-082
+    - FD001-035
+    - FD001-061
+    - FD001-041
+    true_lowest_rul_ids:
+    - FD001-034
+    - FD001-031
+    - FD001-068
+    - FD001-081
+    - FD001-082
+    - FD001-042
+    - FD001-076
+    - FD001-035
+    - FD001-066
+    - FD001-056
+  held_out: false

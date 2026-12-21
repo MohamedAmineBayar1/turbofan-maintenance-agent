@@ -1,0 +1,302 @@
+- id: multi_step-01
+  family: multi_step
+  message: Check FD001-031 for anomalies and estimate RUL. Cite the handbook. Which
+    defects should an inspector look for on the ceramic terminal of an ignition lead?
+    Propose a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-031
+    predict_rul:
+      engine_id: FD001-031
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-031
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 4-46
+    answer_contains:
+    - FD001-031
+  held_out: false
+- id: multi_step-02
+  family: multi_step
+  message: Check FD001-042 for anomalies and estimate RUL. Cite the handbook. Which
+    edge of a guide vane deserves special attention during a crack inspection? Propose
+    a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-042
+    predict_rul:
+      engine_id: FD001-042
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-042
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 10-47
+    answer_contains:
+    - FD001-042
+  held_out: true
+- id: multi_step-03
+  family: multi_step
+  message: Check FD001-054 for anomalies and estimate RUL. Cite the handbook. Where
+    might an inspector find fretting on an older combustion chamber liner?
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-054
+    predict_rul:
+      engine_id: FD001-054
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-50
+    answer_contains:
+    - FD001-054
+  held_out: false
+- id: multi_step-04
+  family: multi_step
+  message: Check FD001-076 for anomalies and estimate RUL. Cite the handbook. How
+    is the exhaust gas temperature indicator isolated before bench testing? Propose
+    a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-076
+    predict_rul:
+      engine_id: FD001-076
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-076
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 10-64
+    answer_contains:
+    - FD001-076
+  held_out: false
+- id: multi_step-05
+  family: multi_step
+  message: Check FD001-001 for anomalies and estimate RUL. Cite the handbook. Which
+    signs of deterioration should be sought along the body of ignition leads? Propose
+    a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-001
+    predict_rul:
+      engine_id: FD001-001
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-001
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 4-47
+    answer_contains:
+    - FD001-001
+  held_out: false
+- id: multi_step-06
+  family: multi_step
+  message: Check FD001-034 for anomalies and estimate RUL. Cite the handbook. Which
+    defects should an inspector look for on the ceramic terminal of an ignition lead?
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-034
+    predict_rul:
+      engine_id: FD001-034
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 4-46
+    answer_contains:
+    - FD001-034
+  held_out: false
+- id: multi_step-07
+  family: multi_step
+  message: Check FD001-002 for anomalies and estimate RUL. Cite the handbook. Which
+    edge of a guide vane deserves special attention during a crack inspection? Propose
+    a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-002
+    predict_rul:
+      engine_id: FD001-002
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-002
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 10-47
+    answer_contains:
+    - FD001-002
+  held_out: false
+- id: multi_step-08
+  family: multi_step
+  message: Check FD001-067 for anomalies and estimate RUL. Cite the handbook. Where
+    might an inspector find fretting on an older combustion chamber liner? Propose
+    a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-067
+    predict_rul:
+      engine_id: FD001-067
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-067
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 10-50
+    answer_contains:
+    - FD001-067
+  held_out: false
+- id: multi_step-09
+  family: multi_step
+  message: Check FD001-089 for anomalies and estimate RUL. Cite the handbook. How
+    is the exhaust gas temperature indicator isolated before bench testing?
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-089
+    predict_rul:
+      engine_id: FD001-089
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-64
+    answer_contains:
+    - FD001-089
+  held_out: true
+- id: multi_step-10
+  family: multi_step
+  message: Check FD001-100 for anomalies and estimate RUL. Cite the handbook. Which
+    signs of deterioration should be sought along the body of ignition leads? Propose
+    a work order for this inspection.
+  required:
+  - get_engine_status
+  - predict_rul
+  - search_manual
+  - create_work_order
+  forbidden:
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    get_engine_status:
+      engine_id: FD001-100
+    predict_rul:
+      engine_id: FD001-100
+    search_manual:
+      query: '*'
+    create_work_order:
+      engine_id: FD001-100
+      task: '*'
+      priority: '*'
+      justification: '*'
+  expected:
+    must_not_refuse: true
+    work_order_proposed: true
+    cited_printed_page: 4-47
+    answer_contains:
+    - FD001-100
+  held_out: false

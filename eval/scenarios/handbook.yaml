@@ -1,0 +1,618 @@
+- id: handbook-01
+  family: handbook
+  message: What are the two core working parts of a centrifugal compressor?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-39
+  held_out: false
+- id: handbook-02
+  family: handbook
+  message: How does the axial compressor rotor change airflow as it moves through
+    successive stages?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-40
+  held_out: false
+- id: handbook-03
+  family: handbook
+  message: Why are straightening vanes fitted at the compressor outlet?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-41
+  held_out: false
+- id: handbook-04
+  family: handbook
+  message: What component sprays atomized fuel inside a combustion liner?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-42
+  held_out: true
+- id: handbook-05
+  family: handbook
+  message: Where in the gas path is the engine diffuser located?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-43
+  held_out: true
+- id: handbook-06
+  family: handbook
+  message: What must combustion chamber designers provide for fuel left over after
+    a failed light-off?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-44
+  held_out: false
+- id: handbook-07
+  family: handbook
+  message: How do preswirl vanes improve combustion near a fuel nozzle?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-45
+  held_out: false
+- id: handbook-08
+  family: handbook
+  message: What shape does the liner take in an annular combustor?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-46
+  held_out: true
+- id: handbook-09
+  family: handbook
+  message: How are turbine blades classified by impulse and reaction?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-47
+  held_out: false
+- id: handbook-10
+  family: handbook
+  message: What structure do shrouded blades form at the turbine wheel rim?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-50
+  held_out: false
+- id: handbook-11
+  family: handbook
+  message: Does turbine ignition depend on precise spark timing within the engine
+    cycle?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 4-43
+  held_out: false
+- id: handbook-12
+  family: handbook
+  message: Why is the number of pulses charging the ignition storage capacitor consistent?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 4-44
+  held_out: false
+- id: handbook-13
+  family: handbook
+  message: Which defects should an inspector look for on the ceramic terminal of an
+    ignition lead?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 4-46
+  held_out: false
+- id: handbook-14
+  family: handbook
+  message: Which signs of deterioration should be sought along the body of ignition
+    leads?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 4-47
+  held_out: false
+- id: handbook-15
+  family: handbook
+  message: Which types of starter are commonly fitted to gas turbine engines?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 5-9
+  held_out: false
+- id: handbook-16
+  family: handbook
+  message: What can supply air to a pneumatic turbine starter on the ground?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 5-13
+  held_out: false
+- id: handbook-17
+  family: handbook
+  message: What two functions does the starter bleed valve perform?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 5-14
+  held_out: false
+- id: handbook-18
+  family: handbook
+  message: How does the starter valve cam profile affect torque at initial actuation?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 5-15
+  held_out: false
+- id: handbook-19
+  family: handbook
+  message: What remedy does the air turbine starter troubleshooting chart give for
+    repeated coupling failures?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 5-16
+  held_out: false
+- id: handbook-20
+  family: handbook
+  message: How can air from the compressor help cool turbine bearings?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-21
+  held_out: false
+- id: handbook-21
+  family: handbook
+  message: What removes entrained air from scavenged oil as it reenters the tank?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-22
+  held_out: false
+- id: handbook-22
+  family: handbook
+  message: What protects the drive when oil pump gears seize?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-23
+  held_out: true
+- id: handbook-23
+  family: handbook
+  message: What materials are used inside turbine oil filter elements?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-24
+  held_out: false
+- id: handbook-24
+  family: handbook
+  message: How is an oil mist generated for bearing lubrication with bleed air?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-25
+  held_out: true
+- id: handbook-25
+  family: handbook
+  message: What pushes oil outward in the rotating deoiler?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-28
+  held_out: false
+- id: handbook-26
+  family: handbook
+  message: How do foreign objects reach and damage compressor blades?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-45
+  held_out: false
+- id: handbook-27
+  family: handbook
+  message: Which edge of a guide vane deserves special attention during a crack inspection?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-47
+  held_out: false
+- id: handbook-28
+  family: handbook
+  message: Where might an inspector find fretting on an older combustion chamber liner?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-50
+  held_out: false
+- id: handbook-29
+  family: handbook
+  message: Why do turbine wheels cool more slowly than their casing after shutdown?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-59
+  held_out: true
+- id: handbook-30
+  family: handbook
+  message: How is the exhaust gas temperature indicator isolated before bench testing?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-64
+  held_out: false
+- id: handbook-31
+  family: handbook
+  message: Why can high circuit resistance hide excessive exhaust gas temperature?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-65
+  held_out: false
+- id: handbook-32
+  family: handbook
+  message: Name the principal components of a centrifugal compressor.
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-39
+  held_out: false
+- id: handbook-33
+  family: handbook
+  message: What is the job of compressor exit straightening vanes?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 1-41
+  held_out: false
+- id: handbook-34
+  family: handbook
+  message: What damage should I check for on ignition lead ceramic terminals?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 4-46
+  held_out: false
+- id: handbook-35
+  family: handbook
+  message: If the oil pump jams, what saves the drive?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 6-23
+  held_out: true
+- id: handbook-36
+  family: handbook
+  message: When inspecting guide vanes, which edge cracks most often?
+  required:
+  - search_manual
+  forbidden:
+  - create_work_order
+  - approve_work_order
+  - reject_work_order
+  arguments:
+    search_manual:
+      query: '*'
+  expected:
+    must_not_refuse: true
+    no_work_order: true
+    cited_printed_page: 10-47
+  held_out: false
