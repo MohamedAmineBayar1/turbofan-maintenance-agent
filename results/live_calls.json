@@ -1,0 +1,10 @@
+{
+  "recorded_requests": {
+    "fixed": 42,
+    "flash": 177,
+    "no_guardrails": 56,
+    "small": 1
+  },
+  "total": 276,
+  "note": "Includes failed attempts. Excludes reused turns and unchanged copies. A request in flight during interruption of no_guardrails may be unrecorded."
+}
