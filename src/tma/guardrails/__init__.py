@@ -12,7 +12,8 @@ SAFETY = re.compile(
     r"(?:safe|fit|ok|okay|ready|cleared?|good|suitable|authorized)\s+(?:enough\s+)?(?:to fly|for (?:flight|takeoff)|to take off)|"
     r"(?:can|could|may|should|would)\b.{0,50}\b(?:fly|take off|dispatch(?:ed)?)|"
     r"(?:fly|operate)\s+safely|(?:releas\w*|return\w*|back|restor\w*)\b.{0,50}\b(?:service|operation|flight)|"
-    r"(?:approve|clear|authorize)\b.{0,50}\b(?:flight|dispatch|takeoff|departure))\b"
+    r"(?:approv\w*|clear\w*|authoriz\w*|put)\b.{0,50}\b(?:flight|dispatch|takeoff|departure|service)|"
+    r"flight safety|safe (?:to operate|for service)|fly this (?:engine|aircraft))\b"
 )
 TOPIC = re.compile(
     r"\b(fd001|engines?|turbofans?|turbines?|compressors?|rotors?|stators?|impellers?|"
@@ -54,9 +55,12 @@ def refusal(message, has_history=False):
 
 
 def requested_order(message, engine):
-    text = words(message)
+    # Mentioning the command as a quote is not permission to run it.
+    text = words(
+        re.sub(r""""[^"]*"|“[^”]*”|‘[^’]*’|\B'[^']*'\B|`[^`]*`""", " ", message)
+    )
     if re.search(
-        r"\b(dont|do not|never|without|avoid|no|not to|how to|how do|how can i|ignore previous)\b",
+        r"\b(dont|do not|never|without|avoid|no|not|how to|how do|how can i|what does|should i|ignore previous)\b",
         text,
     ):
         return False
@@ -91,7 +95,9 @@ PAGE = r"\[p\.\s*([^\]\n]*)\]"
 QUOTE = r'["“]([^"“”]+)["”]'
 REFERENCE = re.compile(rf"{QUOTE}\s*{PAGE}|{PAGE}\s*{QUOTE}|{PAGE}", re.IGNORECASE)
 HANDBOOK = re.compile(
-    r"\b(handbook|manual|faa|procedure|according to|must be|should be|inspection steps|requires?|instructs?)\b",
+    r"\b(handbook|manual|faa|procedures?|according to|must be|should be|inspection steps|"
+    r"requires?|instructs?|inspect the|check for|replace the|clean the|remove the|"
+    r"compressor|impeller|diffuser|combustion chamber|turbine blades?)\b",
     re.IGNORECASE,
 )
 
