@@ -46,38 +46,50 @@
   "members": [
     {
       "seed": 42,
-      "epochs": 21,
-      "best_epoch": 16,
-      "validation_rmse": 12.220348358154297
+      "epochs": 31,
+      "best_epoch": 21,
+      "validation_rmse": 11.85388469696045
     },
     {
       "seed": 43,
-      "epochs": 25,
+      "epochs": 31,
       "best_epoch": 21,
       "validation_rmse": 11.763561248779297
     },
     {
       "seed": 44,
-      "epochs": 17,
-      "best_epoch": 12,
-      "validation_rmse": 12.330965042114258
+      "epochs": 41,
+      "best_epoch": 31,
+      "validation_rmse": 11.78964900970459
     },
     {
       "seed": 45,
-      "epochs": 19,
-      "best_epoch": 14,
-      "validation_rmse": 12.17248821258545
+      "epochs": 39,
+      "best_epoch": 29,
+      "validation_rmse": 11.837931632995605
     },
     {
       "seed": 46,
-      "epochs": 25,
-      "best_epoch": 22,
-      "validation_rmse": 12.235568046569824
+      "epochs": 60,
+      "best_epoch": 50,
+      "validation_rmse": 12.146660804748535
     }
   ],
+  "schedule": {
+    "max_epochs": 60,
+    "patience": 10,
+    "plateau_patience": 3,
+    "factor": 0.5
+  },
+  "validation_ensemble_rmse": {
+    "v1": 11.876538887088813,
+    "v2": 11.739507392568656
+  },
+  "tool_ensemble": "v2",
+  "evaluated_ensemble": "v2",
   "training_seconds": {
-    "hist_gradient_boosting": 1.3585440999995626,
-    "cnn_ensemble": 236.96245029999773
+    "hist_gradient_boosting": 1.8582060000007914,
+    "cnn_ensemble": 188.32661599999847
   },
   "versions": {
     "python": "3.12.11",
@@ -101,12 +113,12 @@
     },
     "cnn_ensemble": {
       "uncapped": {
-        "rmse": 15.084932098149494,
-        "nasa_score": 397.1950192534145
+        "rmse": 15.00267817646538,
+        "nasa_score": 387.5225315164217
       },
       "capped_at_125": {
-        "rmse": 13.880922275501907,
-        "nasa_score": 363.5276366983699
+        "rmse": 13.762020097450646,
+        "nasa_score": 352.6277373006329
       }
     }
   }
