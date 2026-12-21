@@ -20,8 +20,8 @@ def load_rul(subset: str, root: Path = ROOT) -> pd.Series:
     return values.rename("rul")
 
 
-def load(subset: str, split: str = "train", root: Path = ROOT) -> pd.DataFrame:
-    """Add capped targets to train or test trajectories for FD001 through FD004."""
+def readings(subset: str, split: str = "train", root: Path = ROOT) -> pd.DataFrame:
+    """Read telemetry without opening the ground-truth file."""
     if subset not in {"FD001", "FD002", "FD003", "FD004"} or split not in {
         "train",
         "test",
@@ -29,6 +29,12 @@ def load(subset: str, split: str = "train", root: Path = ROOT) -> pd.DataFrame:
         raise ValueError("Expected FD001-FD004 and train or test")
     frame = pd.read_csv(root / f"{split}_{subset}.txt", sep=r"\s+", header=None)
     frame.columns = COLUMNS
+    return frame
+
+
+def load(subset: str, split: str = "train", root: Path = ROOT) -> pd.DataFrame:
+    """Add capped targets to train or test trajectories for FD001 through FD004."""
+    frame = readings(subset, split, root)
     remaining = frame.groupby("unit")["cycle"].transform("max") - frame["cycle"]
     if split == "test":
         offsets = frame["unit"].map(load_rul(subset, root))

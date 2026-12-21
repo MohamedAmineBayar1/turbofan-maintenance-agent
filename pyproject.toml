@@ -3,8 +3,19 @@ name = "tma"
 version = "0.1.0"
 requires-python = "==3.12.*"
 dependencies = [
-    "pandas", "numpy", "torch", "scikit-learn", "fastapi", "uvicorn",
-    "pydantic", "pymupdf", "rank-bm25", "mcp", "httpx",
+    "pandas",
+    "numpy",
+    "torch",
+    "scikit-learn",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pymupdf",
+    "rank-bm25",
+    "mcp",
+    "httpx",
+    "mlflow>=3.19.0",
+    "joblib>=1.6.0",
 ]
 
 [dependency-groups]

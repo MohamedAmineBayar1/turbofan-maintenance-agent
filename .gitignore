@@ -7,3 +7,4 @@ mlruns/
 .pytest_cache/
 .ruff_cache/
 *.pyc
+/models/

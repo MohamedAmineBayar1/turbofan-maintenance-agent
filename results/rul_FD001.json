@@ -1,0 +1,113 @@
+{
+  "subset": "FD001",
+  "window": 30,
+  "split_seed": 42,
+  "baseline_seed": 42,
+  "validation_units": [
+    1,
+    5,
+    11,
+    13,
+    19,
+    23,
+    31,
+    32,
+    34,
+    40,
+    45,
+    46,
+    54,
+    71,
+    74,
+    77,
+    78,
+    81,
+    84,
+    91
+  ],
+  "sensors": [
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "test_units": 100,
+  "members": [
+    {
+      "seed": 42,
+      "epochs": 21,
+      "best_epoch": 16,
+      "validation_rmse": 12.220348358154297
+    },
+    {
+      "seed": 43,
+      "epochs": 25,
+      "best_epoch": 21,
+      "validation_rmse": 11.763561248779297
+    },
+    {
+      "seed": 44,
+      "epochs": 17,
+      "best_epoch": 12,
+      "validation_rmse": 12.330965042114258
+    },
+    {
+      "seed": 45,
+      "epochs": 19,
+      "best_epoch": 14,
+      "validation_rmse": 12.17248821258545
+    },
+    {
+      "seed": 46,
+      "epochs": 25,
+      "best_epoch": 22,
+      "validation_rmse": 12.235568046569824
+    }
+  ],
+  "training_seconds": {
+    "hist_gradient_boosting": 1.3585440999995626,
+    "cnn_ensemble": 236.96245029999773
+  },
+  "versions": {
+    "python": "3.12.11",
+    "torch": "2.16.0+cpu",
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "mlflow": "3.19.0",
+    "joblib": "1.6.0"
+  },
+  "metrics": {
+    "hist_gradient_boosting": {
+      "uncapped": {
+        "rmse": 13.654017250462038,
+        "nasa_score": 270.8673113906046
+      },
+      "capped_at_125": {
+        "rmse": 12.592773147386803,
+        "nasa_score": 246.06446172923756
+      }
+    },
+    "cnn_ensemble": {
+      "uncapped": {
+        "rmse": 15.084932098149494,
+        "nasa_score": 397.1950192534145
+      },
+      "capped_at_125": {
+        "rmse": 13.880922275501907,
+        "nasa_score": 363.5276366983699
+      }
+    }
+  }
+}
