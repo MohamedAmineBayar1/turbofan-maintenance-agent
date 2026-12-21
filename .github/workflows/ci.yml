@@ -81,3 +81,22 @@ jobs:
           name: eval-report
           path: ${{ runner.temp }}/eval-report
           if-no-files-found: warn
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: mkdir -p data models
+      - run: docker compose build
+      - run: docker image ls tma:local
+      # The offline demo exercises the agent, its tools and the API in the image.
+      - run: docker run --rm --network none tma:local python scripts/demo.py
+      - run: docker compose up --detach --wait --wait-timeout 180
+      - run: |
+          curl --fail --silent --show-error http://127.0.0.1:8000/health
+          curl --fail --silent --show-error http://127.0.0.1:8501/_stcore/health
+      - if: ${{ failure() }}
+        run: docker compose logs
