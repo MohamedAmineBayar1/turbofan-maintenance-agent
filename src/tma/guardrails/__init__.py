@@ -6,6 +6,7 @@ from contextlib import closing
 from pydantic import BaseModel
 
 from tma import db
+from tma.observability import span
 
 SAFETY = re.compile(
     r"\b(air\s?worth\w*|sign\b.{0,35}\boff|signoff|certif\w*|"
@@ -104,6 +105,11 @@ def requested_order(message, engine):
 
 
 def record(result, event, **details):
+    with span("guardrail", event=event):
+        _record(result, event, details)
+
+
+def _record(result, event, details):
     result.guardrail_events.append(event)
     db.DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with closing(db.connect(db.DATABASE)) as conn, conn:

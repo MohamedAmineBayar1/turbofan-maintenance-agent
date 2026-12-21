@@ -24,10 +24,14 @@ class Ollama:
     def __init__(self, transport=None):
         self.transport = transport
 
+    @property
+    def model(self):
+        return os.getenv("OLLAMA_MODEL", "llama3.1")
+
     async def generate(self, system, messages, tools):
         base = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
         body = {
-            "model": os.getenv("OLLAMA_MODEL", "llama3.1"),
+            "model": self.model,
             "stream": False,
             "messages": [
                 {"role": "system", "content": system},

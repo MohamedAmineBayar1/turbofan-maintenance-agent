@@ -62,6 +62,16 @@ class Tape:
     def __init__(self, path, provider=None, *, resume=False, reuse=None):
         self.path = path
         self.provider = provider
+        self.provider_name = "gemini" if provider else "replay"
+        self.model = (
+            os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+            if provider
+            else (
+                "gemini-2.5-flash-lite"
+                if path and path.parent.name == "small"
+                else "gemini-2.5-flash"
+            )
+        )
         self.index = 0
         self.tool_index = 0
         self.data = {"llm": [], "tools": []}

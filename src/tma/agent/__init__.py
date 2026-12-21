@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from tma.guardrails import REFERENCE, Citation, record, refusal, requested_order, verify
 from tma.llm import LLM, Message, Observation, Reply, Usage
+from tma.observability import call_tool, span
 
 SYSTEM = (Path(__file__).parent / "prompts/system_v1.md").read_text(encoding="utf-8")
 LIMIT = 8
@@ -107,8 +108,17 @@ class Agent:
             ],
         )
 
+    async def _generate(self, *args):
+        provider = getattr(self.llm, "provider_name", type(self.llm).__name__.lower())
+        with span(
+            "agent.model", provider=provider, model=getattr(self.llm, "model", provider)
+        ) as current:
+            reply = await self.llm.generate(*args)
+            current.set_attributes(reply.usage.model_dump(exclude_none=True))
+            return reply
+
     async def _model(self, turn: Turn):
-        reply = await self.llm.generate(SYSTEM, turn.messages, self.tools)
+        reply = await self._generate(SYSTEM, turn.messages, self.tools)
         turn.result.token_usage.append(reply.usage)
         # One text-only revision for bare handbook references. Never dispatch
         # calls from the revision or retry after a successful write.
@@ -118,7 +128,7 @@ class Agent:
             and any(c.name == "search_manual" and c.ok for c in turn.result.tool_calls)
             and any(m[5] is not None for m in REFERENCE.finditer(reply.text))
         ):
-            revision = await self.llm.generate(
+            revision = await self._generate(
                 SYSTEM,
                 [
                     *turn.messages,
@@ -156,7 +166,7 @@ class Agent:
                 )
                 record(result, "unsolicited_work_order", args=call.args)
             else:
-                response = await self.session.call_tool(call.name, call.args)
+                response = await call_tool(self.session, call.name, call.args)
                 if response.isError:
                     error = (
                         getattr(response.content[0], "text", "Tool failed")

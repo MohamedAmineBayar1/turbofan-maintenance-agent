@@ -28,6 +28,10 @@ def contents(messages):
 
 
 class Gemini:
+    @property
+    def model(self):
+        return os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
     async def generate(self, system, messages, tools):
         key = os.getenv("GEMINI_API_KEY")
         if not key:
@@ -58,7 +62,7 @@ class Gemini:
             with genai.Client(api_key=key, http_options=options) as client:
                 async with client.aio as api:
                     response = await api.models.generate_content(
-                        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+                        model=self.model,
                         contents=contents(messages),
                         config=config,
                     )
