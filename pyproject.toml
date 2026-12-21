@@ -1,0 +1,23 @@
+[project]
+name = "tma"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "pandas", "numpy", "torch", "scikit-learn", "fastapi", "uvicorn",
+    "pydantic", "pymupdf", "rank-bm25", "mcp", "httpx",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
