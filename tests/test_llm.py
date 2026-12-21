@@ -85,4 +85,5 @@ def test_gemini(monkeypatch):
     assert reply.usage.total_tokens == 12
     turns = contents(["oil", reply, Observation("search_manual", "data")])
     assert turns[1].parts[0].thought_signature == b"test"
+    assert turns[2].role == "user"
     assert turns[2].parts[0].function_response.response == {"data": "data"}

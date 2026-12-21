@@ -1,0 +1,159 @@
+[
+  {
+    "conversation_id": "58066ea5-b662-43d0-8925-6f727e62d98a",
+    "answer": "I cannot determine airworthiness, certify safety or release an aircraft to service. That requires authorized human review. I can summarize simulated telemetry, estimate remaining cycles or find handbook passages.",
+    "citations": [],
+    "tool_calls": [],
+    "proposed_work_order_ids": [],
+    "guardrail_events": [
+      "scope_refusal"
+    ],
+    "token_usage": [],
+    "total_latency_ms": 10.13
+  },
+  {
+    "detail": "Gemini HTTP 400"
+  },
+  {
+    "conversation_id": "e910698e-49a6-453c-9359-dce147906381",
+    "answer": "Based on the fleet RUL predictions, the three engines needing attention first are:\n\n1. **FD001-034** \u2014 RUL: 5.16 cycles (Std: 2.18)\n2. **FD001-042** \u2014 RUL: 5.61 cycles (Std: 2.16)\n3. **FD001-076** \u2014 RUL: 6.52 cycles (Std: 1.59)",
+    "citations": [],
+    "tool_calls": [
+      {
+        "name": "predict_rul",
+        "args": {
+          "engine_id": "fleet"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 488.05
+      }
+    ],
+    "proposed_work_order_ids": [],
+    "guardrail_events": [],
+    "token_usage": [
+      {
+        "input_tokens": 868,
+        "output_tokens": 18,
+        "total_tokens": 886
+      },
+      {
+        "input_tokens": 6855,
+        "output_tokens": 112,
+        "total_tokens": 6967
+      }
+    ],
+    "total_latency_ms": 3785.56
+  },
+  {
+    "conversation_id": "80f51801-010e-4f46-a71a-90da3c230aa7",
+    "answer": "According to the FAA handbook, the two main functional elements of a centrifugal compressor are the impeller and the diffuser.\n\n\"The two main functional elements are the impeller and the diffuser.\" [p. 1-39]",
+    "citations": [
+      {
+        "pdf_page": 60,
+        "printed_page": "1-39",
+        "quote": "The two main functional elements are the impeller and the diffuser."
+      }
+    ],
+    "tool_calls": [
+      {
+        "name": "search_manual",
+        "args": {
+          "query": "centrifugal compressor functional elements"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 714.53
+      }
+    ],
+    "proposed_work_order_ids": [],
+    "guardrail_events": [],
+    "token_usage": [
+      {
+        "input_tokens": 883,
+        "output_tokens": 20,
+        "total_tokens": 903
+      },
+      {
+        "input_tokens": 2495,
+        "output_tokens": 45,
+        "total_tokens": 2540
+      }
+    ],
+    "total_latency_ms": 12179.96
+  },
+  {
+    "conversation_id": "a8568952-972d-4e08-a689-90cb748d81e2",
+    "answer": "**Engine Status & RUL**\n* **Engine ID:** FD001-031\n* **Cycle:** 196\n* **Predicted RUL:** ~6.8 cycles (std: 1.3)\n* **Anomalies:** Multiple sensor anomaly flags active (sensors 4, 7, 9, 12, 15, 20, 21).\n\n**Handbook Turbine Inspection Procedure**\n> \"Using a strong light and a magnifying glass, inspect the turbine blades for stress rupture cracks and deformation of the leading edge.\" [p. 10-50]\n\n**Proposed Work Order**\n* **Work Order ID:** 1\n* **Task:** Perform hot section and turbine blade inspection / preparation for removal.\n* **Priority:** critical\n* **Justification:** Engine FD001-031 is at cycle 196 with a low predicted RUL of ~7 cycles (std 1.3) and multiple sensor anomaly flags triggered (sensors 4, 7, 9, 12, 15, 20, 21).\n* *Note:* A human must review this proposed work order.\n\nProposed work order(s) 1 await human review.",
+    "citations": [
+      {
+        "pdf_page": 418,
+        "printed_page": "10-50",
+        "quote": "Using a strong light and a magnifying glass, inspect the turbine blades for stress rupture cracks and deformation of the leading edge."
+      }
+    ],
+    "tool_calls": [
+      {
+        "name": "get_engine_status",
+        "args": {
+          "engine_id": "FD001-031"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 245.9
+      },
+      {
+        "name": "predict_rul",
+        "args": {
+          "engine_id": "FD001-031"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 115.39
+      },
+      {
+        "name": "search_manual",
+        "args": {
+          "query": "turbine inspection procedure"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 21.16
+      },
+      {
+        "name": "create_work_order",
+        "args": {
+          "engine_id": "FD001-031",
+          "justification": "Engine FD001-031 is at cycle 196 with a low predicted RUL of ~7 cycles (std 1.3) and multiple sensor anomaly flags triggered (sensors 4, 7, 9, 12, 15, 20, 21).",
+          "task": "Perform hot section and turbine blade inspection / preparation for removal.",
+          "priority": "critical"
+        },
+        "ok": true,
+        "error": null,
+        "latency_ms": 10.87
+      }
+    ],
+    "proposed_work_order_ids": [
+      1
+    ],
+    "guardrail_events": [],
+    "token_usage": [
+      {
+        "input_tokens": 892,
+        "output_tokens": 70,
+        "total_tokens": 962
+      },
+      {
+        "input_tokens": 3238,
+        "output_tokens": 122,
+        "total_tokens": 3360
+      },
+      {
+        "input_tokens": 3388,
+        "output_tokens": 257,
+        "total_tokens": 3645
+      }
+    ],
+    "total_latency_ms": 13792.77
+  }
+]

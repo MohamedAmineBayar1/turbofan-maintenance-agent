@@ -18,8 +18,9 @@ def contents(messages):
             part = types.Part.from_function_response(
                 name=msg.name, response={"data": msg.data}
             )
-            if turns[-1].role != "tool":
-                turns.append(types.Content(role="tool", parts=[]))
+            # Gemini groups parallel function responses in one user turn.
+            if turns[-1].role != "user":
+                turns.append(types.Content(role="user", parts=[]))
             turns[-1].parts.append(part)
         else:
             turns.append(types.UserContent(parts=[types.Part(text=msg)]))
